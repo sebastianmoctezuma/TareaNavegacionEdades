@@ -16,6 +16,7 @@ object Insertar
 @Serializable
 data class EdadCalculo(val edad: Int)
 
+
 @Preview(showBackground = true)
 @Composable
 fun NavManager(){

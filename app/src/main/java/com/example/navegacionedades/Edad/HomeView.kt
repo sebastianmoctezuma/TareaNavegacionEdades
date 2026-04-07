@@ -18,7 +18,7 @@ fun HomeView(navegante: NavHostController) {
         Button(onClick = {
             navegante.navigate(Insertar)
         }) {
-            Text("Presiona aqui para ingresar tu edad")
+            Text("Presiona aqui para saber tu edad")
 
         }
     }
