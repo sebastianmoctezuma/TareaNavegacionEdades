@@ -35,15 +35,20 @@ fun InsertarEdad(navegante: NavHostController) {
         TextField(
             value = edad,
             onValueChange = { edad = it },
-            label = { Text("Ingresa tu edad aqui") })
+            label = { Text("Ingresa tu año de nacimiento") })
         Spacer(modifier = Modifier.height(16.dp))
         FloatingActionButton(onClick = {
-            navegante.navigate(EdadCalculo(edad.toInt() ))
+            val nacimiento = edad.toIntOrNull()
+            if (nacimiento != null) {
+                val actual = 2026
+                val edadCalculada = actual - nacimiento
+                navegante.navigate(EdadCalculo(edadCalculada))
             }
+        }
         ) {
             Icon(
                 imageVector = Icons.Default.ArrowForward,
-                contentDescription = "Enviar edad"
+                contentDescription = "Calcula  edad"
             )
         }
 
